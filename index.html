@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 58th Birthday, Papa!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Files load with a fresh ?v= each visit so edits always show up (no stale browser copy) -->
+  <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- ===== Banner + main photo ===== -->
+  <header class="hero">
+    <p class="eyebrow">Celebrating the best dad in the world</p>
+    <h1>Happy 58<sup>th</sup> Birthday, Papa!</h1>
+    <div class="hero-photo" id="hero-photo"></div>
+  </header>
+
+  <main>
+    <!-- ===== Photo gallery (click for a message) ===== -->
+    <section class="section">
+      <h2>Messages for Papa</h2>
+      <p class="section-sub">Tap any photo to open a note</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ===== Surprise (drop-down with the final tile) ===== -->
+    <section class="surprise">
+      <button class="surprise-btn" id="surprise-toggle" aria-expanded="false" aria-controls="surprise-panel">
+        <span aria-hidden="true">😲</span> Click for a surprise <span class="surprise-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="surprise-panel" id="surprise-panel" inert>
+        <div class="surprise-inner">
+          <div class="gallery surprise-gallery" id="surprise-gallery"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with love, for Papa ❤️</p>
+  </footer>
+
+  <!-- ===== Music toggle ===== -->
+  <button class="music-toggle" id="music-toggle" hidden aria-label="Play music">
+    <span class="music-icon" aria-hidden="true">🔇</span>
+    <span class="music-label">Play music</span>
+  </button>
+
+  <!-- ===== Message pop-up ===== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-photo" id="modal-photo"></div>
+      <h3 id="modal-title"></h3>
+      <div id="modal-message" class="modal-message"></div>
+    </div>
+  </div>
+
+  <script>
+    document.write('<script src="content.js?v=' + Date.now() + '"><\/script>');
+    document.write('<script src="script.js?v=' + Date.now() + '"><\/script>');
+  </script>
+</body>
+</html>
